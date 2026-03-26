@@ -19,5 +19,5 @@ is_archived?: boolean;
 /**
  * 검색 키워드
  */
-keyword?: string | null;
+query?: string | null;
 };

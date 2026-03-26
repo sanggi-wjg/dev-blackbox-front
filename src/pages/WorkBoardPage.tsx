@@ -71,11 +71,11 @@ export default function WorkBoardPage() {
   const filterParams = getFilterParams(filter);
   const keyword = debouncedKeyword.trim() || undefined;
 
-  const { data: tasks = [] } = useGetTasksApiV1TasksGet({ ...filterParams, keyword });
+  const { data: tasks = [] } = useGetTasksApiV1TasksGet({ ...filterParams, query: keyword });
 
   // 모든 필터의 건수를 위해 전체 데이터도 조회
-  const { data: allTasks = [] } = useGetTasksApiV1TasksGet({ is_archived: false, keyword });
-  const { data: archivedTasks = [] } = useGetTasksApiV1TasksGet({ is_archived: true, keyword });
+  const { data: allTasks = [] } = useGetTasksApiV1TasksGet({ is_archived: false, query: keyword });
+  const { data: archivedTasks = [] } = useGetTasksApiV1TasksGet({ is_archived: true, query: keyword });
 
   // 칸반 뷰에서는 상태 필터를 무시하고 전체 태스크에서 선택
   const selectedTask = (viewMode === 'kanban' ? allTasks : tasks).find((t) => t.id === selectedTaskId) ?? null;
